@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#7EC8E3">
+<title>Happy Independence Day 🇮🇳</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none;}
+body{
+  height:100dvh;
+  font-family:'Poppins',sans-serif;
+  position:relative;
+  background:linear-gradient(180deg,#7EC8E3 0%,#AEE1F0 45%,#EAF7E2 75%,#EAF7E2 100%);
+  touch-action:manipulation;
+}
+
+/* ================= Sky elements ================= */
+#sky{ position:absolute; inset:0; overflow:hidden; z-index:1; }
+
+.sun{
+  position:absolute; top:5%; left:6%;
+  width:78px; height:78px; border-radius:50%;
+  background:#FFD23F;
+  box-shadow:0 0 0 8px rgba(255,210,63,.35), 0 0 0 16px rgba(255,210,63,.18);
+  animation:sunBob 3.5s ease-in-out infinite;
+}
+.sun::before, .sun::after{
+  content:""; position:absolute; border-radius:50%; background:#3A2E1F;
+  width:9px; height:9px; top:26px;
+}
+.sun::before{ left:17px; animation:blink 4s infinite; }
+.sun::after{ left:46px; animation:blink 4s infinite; }
+.sun-mouth{
+  position:absolute; left:22px; top:44px; width:32px; height:16px;
+  border:4px solid #3A2E1F; border-top:none; border-radius:0 0 30px 30px;
+}
+@keyframes sunBob{ 0%,100%{ transform:translateY(0) rotate(0deg);} 50%{ transform:translateY(-10px) rotate(8deg);} }
+@keyframes blink{ 0%,92%,100%{ transform:scaleY(1); } 96%{ transform:scaleY(.1); } }
+
+.cloud{ position:absolute; background:#fff; border-radius:50px; opacity:.9; }
+.cloud::before, .cloud::after{ content:""; position:absolute; background:#fff; border-radius:50%; }
+.cloud1{ width:60px; height:22px; top:11%; left:-90px; animation:drift 20s linear infinite; }
+.cloud1::before{ width:30px; height:30px; top:-14px; left:8px; }
+.cloud1::after{ width:24px; height:24px; top:-10px; left:30px; }
+.cloud2{ width:46px; height:18px; top:20%; left:-90px; animation:drift 26s linear infinite 4s; }
+.cloud2::before{ width:24px; height:24px; top:-10px; left:6px; }
+.cloud2::after{ width:18px; height:18px; top:-8px; left:22px; }
+@keyframes drift{ from{ transform:translateX(0); } to{ transform:translateX(calc(100vw + 150px)); } }
+
+.balloon{
+  position:absolute; bottom:-120px; width:30px; height:38px; border-radius:50% 50% 45% 45%;
+  animation:floatUp linear infinite;
+}
+.balloon::after{ content:""; position:absolute; left:50%; bottom:-18px; width:2px; height:18px; background:rgba(0,0,0,.25); transform:translateX(-50%); }
+@keyframes floatUp{
+  0%{ transform:translateY(0) translateX(0) rotate(-4deg); }
+  50%{ transform:translateY(-55vh) translateX(14px) rotate(4deg); }
+  100%{ transform:translateY(-115vh) translateX(-8px) rotate(-4deg); }
+}
+
+.hill{ position:absolute; bottom:-30px; width:75%; height:120px; border-radius:50%; background:#7FC15A; }
+.hill-back{ left:-15%; background:#8FCB6A; height:100px; }
+.hill-front{ right:-20%; background:#6FB84A; }
+
+/* ================= Flagpole ================= */
+.flag-scene{
+  position:absolute; z-index:2; left:50%; bottom:22px; transform:translateX(-50%);
+}
+.pole{
+  width:6px; height:min(24vh,180px); background:linear-gradient(90deg,#8a5a2b,#c98f4d);
+  border-radius:3px; position:relative;
+}
+.pole::before{
+  content:""; position:absolute; top:-11px; left:50%; transform:translateX(-50%);
+  width:12px; height:12px; border-radius:50%; background:#D4AF37;
+}
+.flag-wrap{ position:absolute; top:2px; left:6px; width:min(100px,30vw); height:min(66px,20vw); }
+.flag-stripe{ position:absolute; left:0; width:100%; height:33.33%; transform-origin:left center; animation:wave 2.2s ease-in-out infinite; }
+.stripe1{ top:0; background:#FF9933; animation-delay:0s; }
+.stripe2{ top:33.33%; background:#ffffff; animation-delay:.12s; display:flex; align-items:center; justify-content:center; }
+.stripe3{ top:66.66%; background:#128807; animation-delay:.24s; }
+.chakra-mini{ width:11px; height:11px; border-radius:50%; border:1.5px solid #000080; }
+@keyframes wave{ 0%,100%{ transform:skewY(0deg) scaleX(1); } 50%{ transform:skewY(4deg) scaleX(.97); } }
+
+/* ================= Marching parade ================= */
+.parade{ position:absolute; bottom:18px; left:0; width:100%; z-index:3; height:56px; overflow:hidden; }
+.kid{ position:absolute; bottom:0; width:26px; height:44px; animation:march linear infinite; }
+.kid .head{ width:14px; height:14px; border-radius:50%; background:#F2C09B; margin:0 auto; }
+.kid .body{ width:18px; height:19px; border-radius:5px; margin:2px auto 0; }
+.kid .flag{ position:absolute; top:5px; right:-6px; width:11px; height:8px; background:linear-gradient(180deg,#FF9933 33%,#fff 33%,#fff 66%,#128807 66%); animation:flagWiggle .5s ease-in-out infinite; }
+.kid .flag::before{ content:""; position:absolute; left:-2px; top:0; width:1.5px; height:18px; background:#8a5a2b; }
+.kid .legL, .kid .legR{ position:absolute; bottom:0; width:4px; height:11px; background:#3A2E1F; border-radius:2px; }
+.kid .legL{ left:4px; animation:legL .5s ease-in-out infinite; }
+.kid .legR{ right:4px; animation:legR .5s ease-in-out infinite; }
+@keyframes march{ from{ transform:translateX(-50px);} to{ transform:translateX(calc(100vw + 50px)); } }
+@keyframes flagWiggle{ 50%{ transform:rotate(-12deg); } }
+@keyframes legL{ 0%,100%{ transform:rotate(20deg);} 50%{ transform:rotate(-20deg);} }
+@keyframes legR{ 0%,100%{ transform:rotate(-20deg);} 50%{ transform:rotate(20deg);} }
+
+/* Hero character - the special one with the photo */
+.hero{
+  position:absolute; bottom:0; z-index:4; width:70px;
+  animation:heroMarch 13s linear infinite;
+}
+.hero .photo-frame{
+  width:54px; height:54px; border-radius:50%;
+  border:3px solid #C0392B; background:#fff;
+  display:flex; align-items:center; justify-content:center;
+  overflow:hidden; margin:0 auto;
+  box-shadow:0 3px 8px rgba(0,0,0,.25);
+}
+.hero .photo-frame img, .hero .photo-frame .placeholder{ width:100%; height:100%; object-fit:cover; }
+.hero .placeholder{ display:flex; align-items:center; justify-content:center; background:#FFE3C4; font-size:26px; }
+.hero .hero-flag{
+  position:absolute; top:2px; right:-10px; width:16px; height:11px;
+  background:linear-gradient(180deg,#FF9933 33%,#fff 33%,#fff 66%,#128807 66%);
+  animation:flagWiggle .5s ease-in-out infinite;
+}
+.hero .hero-flag::before{ content:""; position:absolute; left:-2px; top:0; width:2px; height:26px; background:#8a5a2b; }
+.hero .legL, .hero .legR{ position:absolute; bottom:0; width:6px; height:13px; background:#3A2E1F; border-radius:2px; }
+.hero .legL{ left:22px; animation:legL .5s ease-in-out infinite; }
+.hero .legR{ right:22px; animation:legR .5s ease-in-out infinite; }
+.hero .badge{
+  position:absolute; top:-38px; left:50%; transform:translateX(-50%);
+  background:#fff; border:2px solid #C0392B; border-radius:10px;
+  padding:3px 7px; font-family:'Baloo 2',cursive; font-weight:700;
+  font-size:9px; color:#C0392B; white-space:nowrap;
+  animation:bubbleFloat 2s ease-in-out infinite;
+}
+@keyframes bubbleFloat{ 0%,100%{ transform:translateX(-50%) translateY(0);} 50%{ transform:translateX(-50%) translateY(-4px);} }
+@keyframes heroMarch{ from{ transform:translateX(-70px);} to{ transform:translateX(calc(100vw + 70px)); } }
+
+/* ================= Content ================= */
+#content{
+  position:relative; z-index:5; width:100%; height:100%;
+  display:flex; flex-direction:column; align-items:center; justify-content:flex-start;
+  padding:calc(1.4rem + env(safe-area-inset-top)) 1rem 0; text-align:center;
+}
+.title{
+  font-family:'Baloo 2',cursive; font-weight:800;
+  font-size:clamp(1.6rem,8vw,2.4rem);
+  color:#fff; -webkit-text-stroke:2px #C0392B; text-shadow:3px 3px 0 #C0392B;
+  line-height:1.15; display:flex; flex-wrap:wrap; justify-content:center; gap:.12em;
+}
+.title span{ display:inline-block; opacity:0; animation:bounceIn .7s cubic-bezier(.34,1.56,.64,1) forwards; }
+@keyframes bounceIn{
+  0%{ opacity:0; transform:translateY(-60px) scale(.3) rotate(-15deg); }
+  60%{ opacity:1; transform:translateY(8px) scale(1.15) rotate(5deg); }
+  100%{ opacity:1; transform:translateY(0) scale(1) rotate(0deg); }
+}
+
+.subtitle{
+  margin-top:.5rem; font-family:'Baloo 2',cursive; font-weight:700;
+  font-size:clamp(.85rem,4vw,1.1rem); color:#004d00;
+  opacity:0; animation:popFade .6s 1.6s forwards;
+}
+@keyframes popFade{ from{opacity:0; transform:scale(.6);} to{opacity:1; transform:scale(1);} }
+
+.cta{ margin-top:.9rem; opacity:0; animation:popFade .6s 2s forwards; display:flex; flex-direction:column; gap:8px; align-items:center; }
+#confettiBtn{
+  font-family:'Baloo 2',cursive; font-weight:700; font-size:.95rem;
+  color:#fff; background:#FF6B35; border:3px solid #C0392B; border-radius:50px;
+  padding:12px 26px; min-height:48px; cursor:pointer;
+  box-shadow:0 5px 0 #A93226; animation:pulseBtn 1.4s ease-in-out infinite;
+  transition:transform .1s;
+}
+#confettiBtn:active{ transform:translateY(5px); box-shadow:none; }
+@keyframes pulseBtn{ 0%,100%{ transform:scale(1);} 50%{ transform:scale(1.05);} }
+
+#openEnvelope{
+  font-family:'Baloo 2',cursive; font-weight:700; font-size:.88rem;
+  color:#004d00; background:#fff; border:3px solid #128807; border-radius:50px;
+  padding:10px 22px; min-height:44px; cursor:pointer;
+  box-shadow:0 4px 0 #0c6605; transition:transform .1s;
+}
+#openEnvelope:active{ transform:translateY(4px); box-shadow:none; }
+
+/* ================= Confetti canvas ================= */
+#confettiCanvas{ position:fixed; inset:0; z-index:50; pointer-events:none; }
+
+/* ================= Modal ================= */
+.modal{
+  position:fixed; inset:0; z-index:100; background:rgba(0,60,20,.55);
+  display:flex; align-items:center; justify-content:center;
+  opacity:0; visibility:hidden; transform:scale(.85); transition:.4s ease;
+  padding:1rem;
+}
+.modal.active{ opacity:1; visibility:visible; transform:scale(1); }
+.modal .close{
+  position:fixed; top:calc(14px + env(safe-area-inset-top)); right:18px;
+  font-family:'Baloo 2',cursive; font-size:1.8rem; color:#fff; cursor:pointer; font-weight:800;
+  width:40px; height:40px; display:flex; align-items:center; justify-content:center;
+}
+.card{
+  width:min(360px,92vw); background:#fff; border:4px solid #C0392B; border-radius:22px;
+  padding:1.6rem 1.2rem; text-align:center; position:relative; max-height:80vh; overflow-y:auto;
+}
+.card .peacock{ font-size:2.8rem; animation:peacockDance 1.2s ease-in-out infinite; }
+@keyframes peacockDance{ 0%,100%{ transform:rotate(-6deg);} 50%{ transform:rotate(6deg) scale(1.05);} }
+.card h3{ font-family:'Baloo 2',cursive; color:#C0392B; font-size:1.35rem; margin:.7rem 0 .4rem; }
+.card p{ font-family:'Poppins',sans-serif; color:#333; font-size:.88rem; line-height:1.55; }
+.card p strong{ color:#128807; font-family:'Baloo 2',cursive; font-size:1rem; }
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration:.01ms !important; animation-iteration-count:1 !important; }
+}
+</style>
+</head>
+<body>
+
+<div id="sky">
+  <div class="sun"><div class="sun-mouth"></div></div>
+  <div class="cloud cloud1"></div>
+  <div class="cloud cloud2"></div>
+  <div class="balloon" style="left:10%; background:#FF9933; animation-duration:9s; animation-delay:0s;"></div>
+  <div class="balloon" style="left:78%; background:#128807; animation-duration:11s; animation-delay:2s;"></div>
+  <div class="balloon" style="left:55%; background:#ffffff; border:2px solid #ddd; animation-duration:10s; animation-delay:4s;"></div>
+  <div class="hill hill-back"></div>
+  <div class="hill hill-front"></div>
+</div>
+
+<div class="parade" id="parade"></div>
+
+<div class="hero" id="hero">
+  <div class="badge">S/O KABUL KHAN<br> Grand Son : Aalim Miyan</div>
+  <div class="photo-frame">
+    <div class="placeholder">🧑</div>
+  </div>
+  <div class="hero-flag"></div>
+  <div class="legL"></div>
+  <div class="legR"></div>
+</div>
+
+<div class="flag-scene">
+  <div class="pole">
+    <div class="flag-wrap">
+      <div class="flag-stripe stripe1"></div>
+      <div class="flag-stripe stripe2"><div class="chakra-mini"></div></div>
+      <div class="flag-stripe stripe3"></div>
+    </div>
+  </div>
+</div>
+
+<div id="content">
+  <h1 class="title" id="titleText"></h1>
+  <div class="subtitle">🎉 79 Years of Free India 🎉</div>
+  <div class="cta">
+    <button id="confettiBtn">Tap for Confetti! 🎊</button>
+    <button id="openEnvelope">Open Card 💌</button>
+  </div>
+</div>
+
+<canvas id="confettiCanvas"></canvas>
+
+<div class="modal" id="modal">
+  <span class="close" id="closeModal">✕</span>
+  <div class="card">
+    <div class="peacock">🦚</div>
+    <h3>Jai Hind! 🇮🇳</h3>
+    <p>
+      Wishing you a very Happy Independence Day! Full-time bhai, part-time national hero —
+      march kar raha hai desh ke liye (aur thoda apne liye bhi, dikhne mein handsome lag raha hai na).
+      Tricolor high udaate raho, proud raho, aur 79 saal ki azaadi ka jashn manate raho.
+      <br><br>
+      <strong>Happy Independence Day! 🇮🇳</strong>
+    </p>
+  </div>
+</div>
+
+<script>
+const text = "HAPPY INDEPENDENCE DAY";
+const titleEl = document.getElementById('titleText');
+text.split(' ').forEach((word, wi) => {
+  word.split('').forEach((ch, ci) => {
+    const span = document.createElement('span');
+    span.textContent = ch;
+    span.style.animationDelay = (wi*0.35 + ci*0.05) + 's';
+    titleEl.appendChild(span);
+  });
+  if(wi < text.split(' ').length - 1){
+    const space = document.createElement('span');
+    space.innerHTML = '&nbsp;';
+    space.style.animationDelay = '0s';
+    space.style.opacity = '1';
+    titleEl.appendChild(space);
+  }
+});
+
+const paradeEl = document.getElementById('parade');
+const kidColors = ['#FF9933','#128807','#3A6EA5','#8E44AD'];
+for(let i=0;i<4;i++){
+  const kid = document.createElement('div');
+  kid.className = 'kid';
+  kid.style.animationDuration = (11 + i*2) + 's';
+  kid.style.animationDelay = (i*2.5) + 's';
+  kid.innerHTML = `
+    <div class="head"></div>
+    <div class="body" style="background:${kidColors[i % kidColors.length]}"></div>
+    <div class="flag"></div>
+    <div class="legL"></div>
+    <div class="legR"></div>
+  `;
+  paradeEl.appendChild(kid);
+}
+
+const canvas = document.getElementById('confettiCanvas');
+const ctx = canvas.getContext('2d');
+function resize(){ canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+resize();
+window.addEventListener('resize', resize);
+
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const confColors = ['#FF9933','#ffffff','#128807','#FFD23F','#3A6EA5'];
+let pieces = [];
+
+class Confetto{
+  constructor(x,y){
+    this.x = x; this.y = y;
+    this.vx = (Math.random()-0.5)*7;
+    this.vy = Math.random()*-9 - 3;
+    this.size = Math.random()*6+4;
+    this.color = confColors[Math.floor(Math.random()*confColors.length)];
+    this.rot = Math.random()*360;
+    this.vr = (Math.random()-0.5)*12;
+    this.life = 1;
+  }
+  update(){
+    this.vy += 0.26;
+    this.x += this.vx; this.y += this.vy; this.rot += this.vr;
+    this.life -= 0.009;
+  }
+  draw(){
+    ctx.save();
+    ctx.globalAlpha = Math.max(this.life,0);
+    ctx.translate(this.x,this.y);
+    ctx.rotate(this.rot*Math.PI/180);
+    ctx.fillStyle = this.color;
+    ctx.fillRect(-this.size/2,-this.size/4,this.size,this.size/2);
+    ctx.restore();
+  }
+}
+
+function burst(x,y){
+  if(reduceMotion) return;
+  for(let i=0;i<45;i++) pieces.push(new Confetto(x,y));
+}
+function loop(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  pieces.forEach(p=>{ p.update(); p.draw(); });
+  pieces = pieces.filter(p=>p.life>0 && p.y < canvas.height+50);
+  requestAnimationFrame(loop);
+}
+loop();
+
+document.getElementById('confettiBtn').addEventListener('click', (e)=>{
+  const r = e.target.getBoundingClientRect();
+  burst(r.left+r.width/2, r.top);
+  burst(window.innerWidth*0.2, 60);
+  burst(window.innerWidth*0.8, 60);
+});
+
+const modal = document.getElementById('modal');
+document.getElementById('openEnvelope').addEventListener('click', ()=> modal.classList.add('active'));
+document.getElementById('closeModal').addEventListener('click', ()=> modal.classList.remove('active'));
+modal.addEventListener('click', (e)=>{ if(e.target===modal) modal.classList.remove('active'); });
+</script>
+</body>
+</html>
